@@ -1,0 +1,124 @@
+/* Colour plan (60-30-10): maroon from the logo is the base, cream gives rest,
+   gold is the accent. Peacock teal is the complement of red, used only for focus. */
+:root{
+  --maroon:#5a0a1c; --maroon-2:#7a1630; --gold:#e3a93b; --gold-2:#f3d27a;
+  --cream:#fbf1df; --blush:#f3dccd; --ink:#2b0a12; --teal:#0f6a68;
+  --head:"Marcellus",Georgia,serif; --body:"Mukta","Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--body);color:var(--ink);background:var(--cream);line-height:1.65;font-size:1.05rem}
+img{max-width:100%;display:block}
+a{color:var(--maroon-2)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.2}
+h2{font-size:clamp(1.8rem,4vw,2.5rem);color:var(--maroon)}
+.sec{padding:4rem 1.25rem;max-width:1100px;margin:auto}
+.dark{max-width:none;background:var(--maroon);color:var(--cream)}
+.dark>*{max-width:1060px;margin-inline:auto}
+.dark h2,.dark h3{color:var(--gold-2)}
+.dark a{color:var(--gold-2)}
+.lead{max-width:60ch;margin:.6rem 0 2rem}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+  padding:.5rem 1.25rem;background:var(--maroon);color:var(--cream);border-bottom:3px solid var(--gold)}
+.brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;color:var(--cream);font-family:var(--head);line-height:1.15}
+.brand img{border-radius:50%;background:#fff}
+nav{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--maroon);padding:.5rem 1.25rem 1rem}
+nav.open{display:flex}
+nav a{color:var(--cream);text-decoration:none;padding:.6rem 0;border-bottom:1px solid #ffffff22}
+nav a:hover{color:var(--gold-2)}
+.menu-btn{background:none;border:1px solid var(--gold);color:var(--gold-2);padding:.4rem .9rem;border-radius:6px;font:inherit;cursor:pointer}
+
+/* hero */
+.hero{display:grid;gap:2rem;padding:2.5rem 1.25rem 3rem;background:var(--maroon);color:var(--cream);
+  background-image:radial-gradient(circle at 85% 10%,#7a163066,transparent 55%)}
+.hero>*{max-width:560px;margin-inline:auto;width:100%}
+.since{color:var(--gold-2);font-size:1.05rem;margin-bottom:.6rem}
+.hero h1{font-size:clamp(2rem,6vw,3.3rem);color:var(--cream)}
+.hindi{margin:1rem 0 1.5rem;color:var(--blush);font-style:italic}
+.btns{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{display:inline-block;padding:.75rem 1.4rem;border-radius:999px;text-decoration:none;font:600 1rem var(--body);border:2px solid var(--gold);cursor:pointer;transition:transform .2s,background .2s}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.btn.gold:hover{background:var(--gold-2);transform:translateY(-2px)}
+.btn.line{color:var(--gold-2)}
+.btn.line:hover{background:#ffffff14}
+.dark .btn.gold{color:var(--ink)}
+
+/* slider */
+.slider{position:relative;aspect-ratio:4/5;border:3px solid var(--gold);border-radius:200px 200px 16px 16px;overflow:hidden;background:var(--maroon-2)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .8s}
+.slide.active{opacity:1}
+.slide img,.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph,.pic span{display:grid;place-items:center;text-align:center;padding:1rem;color:var(--gold-2);font-size:.9rem;
+  background:repeating-linear-gradient(45deg,#7a1630,#7a1630 12px,#6a1128 12px,#6a1128 24px)}
+.slide figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.5rem 1.25rem 1.6rem;text-align:center;
+  background:linear-gradient(transparent,#2b0a12e6);color:var(--cream);font-size:.95rem}
+.slide figcaption b{display:block;font:1.3rem var(--head);color:var(--gold-2)}
+.arrow{position:absolute;top:50%;translate:0 -50%;width:42px;height:42px;border-radius:50%;border:2px solid var(--gold);
+  background:#2b0a12aa;color:var(--gold-2);font-size:1.6rem;line-height:1;cursor:pointer}
+.arrow.prev{left:.6rem}.arrow.next{right:.6rem}
+.dots{position:absolute;bottom:.5rem;left:0;right:0;display:flex;justify-content:center;gap:.5rem}
+.dots button{width:11px;height:11px;border-radius:50%;border:1px solid var(--gold);background:transparent;padding:0;cursor:pointer}
+.dots button.on{background:var(--gold)}
+
+/* zigzag divider, echoing the logo's border */
+.zig{height:14px;background:linear-gradient(135deg,var(--maroon) 25%,transparent 25%) -7px 0,linear-gradient(225deg,var(--maroon) 25%,transparent 25%) -7px 0;
+  background-size:14px 14px;background-color:var(--gold)}
+
+/* collections */
+.grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:#fff;border:1px solid var(--blush);border-radius:14px;overflow:hidden;padding-bottom:1.1rem}
+.card h3{font-size:1.25rem;color:var(--maroon);margin:.9rem 1rem .2rem}
+.card p{margin:0 1rem;font-size:.97rem}
+.pic{position:relative;aspect-ratio:4/3;overflow:hidden}
+.pic span,.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card.insta{display:flex;flex-direction:column;justify-content:center;gap:.5rem;background:var(--blush);padding:1.5rem;align-items:flex-start}
+.card.insta h3,.card.insta p{margin:0}
+.card.insta .btn{margin-top:.8rem}
+
+/* custom steps */
+.steps{list-style:none;padding:0;display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));counter-reset:s}
+.steps li{counter-increment:s;border:2px solid var(--gold);border-radius:14px;padding:1.4rem;position:relative}
+.steps li::before{content:counter(s);position:absolute;top:-1.1rem;left:1.2rem;width:2.2rem;height:2.2rem;border-radius:50%;
+  background:var(--gold);color:var(--ink);display:grid;place-items:center;font:1.1rem var(--head)}
+.steps h3{margin:.4rem 0 .4rem;font-size:1.3rem}
+.steps em{color:var(--gold-2)}
+
+/* about */
+.about{display:grid;gap:2rem;align-items:center}
+.about p+p{margin-top:1rem}
+.about h2{margin-bottom:1rem}
+.pic.wide{border:3px solid var(--gold);border-radius:16px}
+
+/* contact */
+.contact{display:grid;gap:2rem;margin-top:1.5rem}
+.contact p{margin-bottom:1rem}
+iframe{width:100%;height:240px;border:3px solid var(--gold);border-radius:12px}
+form{background:var(--cream);color:var(--ink);padding:1.5rem;border-radius:14px;display:grid;gap:.4rem;align-content:start}
+form h3{color:var(--maroon)!important;margin-bottom:.4rem}
+label{font-weight:600;margin-top:.5rem}
+input,textarea{font:inherit;padding:.7rem;border:2px solid var(--blush);border-radius:8px;background:#fff;width:100%}
+input:focus,textarea:focus{border-color:var(--teal)}
+form .btn{margin-top:1rem;justify-self:start}
+#status{margin:.6rem 0 0;font-weight:600;color:var(--teal)}
+#status.err{color:#a1122b}
+
+footer{display:flex;align-items:center;justify-content:center;gap:.8rem;padding:1.5rem 1.25rem;background:var(--ink);color:var(--blush);font-size:.92rem;text-align:left}
+footer img{border-radius:50%;background:#fff}
+.wa-float{position:fixed;right:1rem;bottom:1rem;z-index:30;background:#1f8f4a;color:#fff;text-decoration:none;font-weight:600;
+  padding:.7rem 1.1rem;border-radius:999px;box-shadow:0 4px 14px #0004}
+
+@media(min-width:820px){
+  .menu-btn{display:none}
+  nav{display:flex;flex-direction:row;position:static;background:none;padding:0;gap:1.6rem}
+  nav a{border:0;padding:.3rem 0}
+  .hero{grid-template-columns:1.1fr .9fr;align-items:center;padding:4rem max(2rem,calc((100vw - 1100px)/2))}
+  .hero>*{max-width:none}
+  .hero .slider{max-width:420px;justify-self:end}
+  .about,.contact{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}.slide{transition:none}.btn{transition:none}
+}
